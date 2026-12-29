@@ -8,6 +8,7 @@ export default function App() {
   const [active, setActive] = useState(() => localStorage.getItem('activeProfile') || '');
   const [form, setForm] = useState({ name:'', wsUrl:'', token:'', room:'', platform:'generic' });
   const [filter, setFilter] = useState('');
+  const [tab, setTab] = useState('games');
 
   useEffect(()=>{ localStorage.setItem('connProfiles', JSON.stringify(profiles)); }, [profiles]);
   useEffect(()=>{ localStorage.setItem('activeProfile', active); }, [active]);
@@ -33,44 +34,66 @@ export default function App() {
 
   return (
     <div className="app">
-      <header><h1>GameLiveInteraction Dashboard</h1></header>
-      <section className="profiles">
-        <h2>Connection Profiles</h2>
-        <form onSubmit={addProfile} className="form">
-          <input placeholder="Name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/>
-          <input placeholder="ws URL" value={form.wsUrl} onChange={e=>setForm({...form,wsUrl:e.target.value})}/>
-          <input placeholder="token" value={form.token} onChange={e=>setForm({...form,token:e.target.value})}/>
-          <input placeholder="room" value={form.room} onChange={e=>setForm({...form,room:e.target.value})}/>
-          <select value={form.platform} onChange={e=>setForm({...form,platform:e.target.value})}>
-            <option value="generic">generic</option>
-            <option value="tiktok">tiktok</option>
-            <option value="twitch">twitch</option>
-            <option value="youtube">youtube</option>
-          </select>
-          <button type="submit">Add</button>
-        </form>
-        <div className="profile-list">
-          {profiles.map((p,i)=>(
-            <div key={i} className={`profile ${active===p.name?'active':''}`}>
-              <span onClick={()=>setActive(p.name)}>{p.name} ({p.platform})</span>
-              <button onClick={()=>removeProfile(i)}>x</button>
-            </div>
-          ))}
+      <aside className="sidebar">
+        <div className="brand">🎮 GLI</div>
+        <nav>
+          <button className={tab==='games'?'active':''} onClick={()=>setTab('games')}>Games</button>
+          <button className={tab==='connections'?'active':''} onClick={()=>setTab('connections')}>Connections</button>
+        </nav>
+        <div className="active-profile">
+          <small>Active profile</small>
+          <strong>{active || '—'}</strong>
         </div>
-        <p>Active: {active || 'none'}</p>
-      </section>
-      <section className="games">
-        <h2>Games ({filtered.length})</h2>
-        <input placeholder="Filter" value={filter} onChange={e=>setFilter(e.target.value)}/>
-        <div className="grid">
-          {filtered.map(g=>(
-            <div key={g} className="card">
-              <h3>{g}</h3>
-              <button onClick={()=>launch(g)}>Launch</button>
+      </aside>
+      <main>
+        {tab==='games' && (
+          <section>
+            <div className="toolbar">
+              <h2>Games</h2>
+              <input className="search" placeholder="Search game..." value={filter} onChange={e=>setFilter(e.target.value)}/>
             </div>
-          ))}
-        </div>
-      </section>
+            <div className="grid">
+              {filtered.map(g=>(
+                <div key={g} className="card">
+                  <div className="card-icon">{g[0].toUpperCase()}</div>
+                  <h3>{g.replace(/-/g,' ')}</h3>
+                  <button onClick={()=>launch(g)}>Launch ▶</button>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+        {tab==='connections' && (
+          <section>
+            <h2>Connection Profiles</h2>
+            <form onSubmit={addProfile} className="form">
+              <input placeholder="Name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/>
+              <input placeholder="ws URL" value={form.wsUrl} onChange={e=>setForm({...form,wsUrl:e.target.value})}/>
+              <input placeholder="token" value={form.token} onChange={e=>setForm({...form,token:e.target.value})}/>
+              <input placeholder="room" value={form.room} onChange={e=>setForm({...form,room:e.target.value})}/>
+              <select value={form.platform} onChange={e=>setForm({...form,platform:e.target.value})}>
+                <option value="generic">generic</option>
+                <option value="tiktok">tiktok</option>
+                <option value="twitch">twitch</option>
+                <option value="youtube">youtube</option>
+              </select>
+              <button type="submit">Add Profile</button>
+            </form>
+            <div className="profile-list">
+              {profiles.map((p,i)=>(
+                <div key={i} className={`profile ${active===p.name?'active':''}`}>
+                  <div onClick={()=>setActive(p.name)}>
+                    <strong>{p.name}</strong>
+                    <small>{p.platform} · {p.room}</small>
+                  </div>
+                  <button onClick={()=>removeProfile(i)}>✕</button>
+                </div>
+              ))}
+              {profiles.length===0 && <p className="empty">No profiles yet.</p>}
+            </div>
+          </section>
+        )}
+      </main>
     </div>
   );
 }
