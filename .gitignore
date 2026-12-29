@@ -1,2 +1,4 @@
 .superpowers
 docs/superpowers
+dashboard/node_modules
+dashboard/dist
