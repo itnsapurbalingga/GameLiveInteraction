@@ -1,0 +1,9 @@
+const params = new URLSearchParams(location.search);
+export const config = {
+  wsUrl: params.get('ws') || 'wss://example.com/ws',
+  token: params.get('token') || '',
+  room: params.get('room') || '',
+  giftMap: { Rose: 'small', TikTok: 'mid', Galaxy: 'big', Crown: 'troll' },
+  cooldownMs: 1500,
+  winTarget: 20, // 20 balls juggled without drop for 30s
+};
