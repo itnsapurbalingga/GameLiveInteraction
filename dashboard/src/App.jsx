@@ -25,7 +25,7 @@ export default function App() {
     const p = prof;
     const params = new URLSearchParams();
     if (p) { params.set('ws', p.wsUrl); params.set('token', p.token); params.set('room', p.room); params.set('platform', p.platform); }
-    const url = `/${game}/index.html?${params.toString()}`;
+    const url = `/game/${game}/index.html?${params.toString()}`;
     window.open(url, '_blank');
   };
 
