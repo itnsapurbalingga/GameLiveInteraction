@@ -1,0 +1,14 @@
+const params = new URLSearchParams(location.search);
+export const config = {
+  wsUrl: params.get('ws') || 'wss://example.com/ws',
+  token: params.get('token') || '',
+  room: params.get('room') || '',
+  giftMap: { Rose: 'small', TikTok: 'mid', Galaxy: 'big' },
+  cooldownMs: 3000,
+  winTarget: 10,
+  targetCoins: 500000,
+  policeTime: 120,
+  smallCoin: 1000,
+  midCoin: 5000,
+  bigCoin: 20000,
+};
