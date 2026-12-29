@@ -6,6 +6,7 @@ export class WsClient {
     this.reconnectDelay = 1000;
     this.cooldowns = new Map(); // viewer -> lastTime
     this.shouldRun = true;
+    this.gen = 0;
   }
   start() {
     this.shouldRun = true;
@@ -15,31 +16,38 @@ export class WsClient {
   _connect() {
     if (!this.shouldRun) return;
     const url = this.config.wsUrl;
+    const myGen = ++this.gen;
     this.handlers.onStatus('connecting');
+    let socket;
     try {
-      this.ws = new WebSocket(url);
+      socket = new WebSocket(url);
     } catch (e) {
       this.handlers.onStatus('error');
       this._scheduleReconnect();
       return;
     }
-    this.ws.onopen = () => {
+    this.ws = socket;
+    socket.onopen = () => {
+      if (myGen !== this.gen) return;
       this.reconnectDelay = 1000;
       this.handlers.onStatus('connected');
       if (this.config.token) {
-        this.ws.send(JSON.stringify({ type: 'auth', token: this.config.token, room: this.config.room }));
+        socket.send(JSON.stringify({ type: 'auth', token: this.config.token, room: this.config.room }));
       }
     };
-    this.ws.onmessage = (ev) => {
+    socket.onmessage = (ev) => {
+      if (myGen !== this.gen) return;
       let data;
       try { data = JSON.parse(ev.data); } catch (e) { return; }
       this._handle(data);
     };
-    this.ws.onclose = () => {
+    socket.onclose = () => {
+      if (myGen !== this.gen) return;
       this.handlers.onStatus('disconnected');
       this._scheduleReconnect();
     };
-    this.ws.onerror = () => {
+    socket.onerror = () => {
+      if (myGen !== this.gen) return;
       this.handlers.onStatus('error');
     };
   }

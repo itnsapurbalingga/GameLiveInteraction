@@ -33,17 +33,26 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
+  let lastPop = 0;
+  let toastPending = 0;
   onGift({ name, count, user }) {
+    if (!ws.canAct(user)) return;
     const units = (config.giftMap[name] || 1) * Math.max(1, count || 1);
     const color = config.colors[name] || '#ffffff';
     const filled = grid.fillRandom(units, user, color);
-    if (filled > 0) effects.pop();
-    effects.toast(`${user} +${filled} (${name})`);
+    if (filled > 0) {
+      const now = Date.now();
+      if (now - lastPop > 150) { effects.pop(); lastPop = now; }
+      toastPending += filled;
+      effects.toast(`${user} +${toastPending} (${name})`);
+      setTimeout(() => { toastPending = 0; }, 800);
+    }
     checkWin(user);
   },
   onChat({ text, user }) {
     const t = text.trim().toLowerCase();
     if (t === '!bomb') {
+      if (grid.filledCount === 0) return;
       if (!ws.canAct(user)) return;
       const removed = grid.bomb(2);
       if (removed > 0) { effects.boom(); effects.toast(`${user} bombed ${removed}`); }
