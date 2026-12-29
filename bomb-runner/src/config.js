@@ -3,6 +3,7 @@ export const config = {
   wsUrl: params.get('ws') || 'wss://example.com/ws',
   token: params.get('token') || '',
   room: params.get('room') || '',
+  platform: params.get('platform') || 'generic',
   giftMap: { Rose: 'small', TikTok: 'mid', Galaxy: 'big' },
   cooldownMs: 3000,
   winTarget: 10,

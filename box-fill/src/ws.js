@@ -4,14 +4,12 @@ export class WsClient {
     this.handlers = handlers;
     this.ws = null;
     this.reconnectDelay = 1000;
-    this.cooldowns = new Map(); // viewer -> lastTime
+    this.cooldowns = new Map();
     this.shouldRun = true;
     this.gen = 0;
+    this.platform = (config.platform || 'generic').toLowerCase();
   }
-  start() {
-    this.shouldRun = true;
-    this._connect();
-  }
+  start() { this.shouldRun = true; this._connect(); }
   stop() { this.shouldRun = false; if (this.ws) this.ws.close(); }
   _connect() {
     if (!this.shouldRun) return;
@@ -19,21 +17,15 @@ export class WsClient {
     const myGen = ++this.gen;
     this.handlers.onStatus('connecting');
     let socket;
-    try {
-      socket = new WebSocket(url);
-    } catch (e) {
-      this.handlers.onStatus('error');
-      this._scheduleReconnect();
-      return;
-    }
+    try { socket = new WebSocket(url); }
+    catch (e) { this.handlers.onStatus('error'); this._scheduleReconnect(); return; }
     this.ws = socket;
     socket.onopen = () => {
       if (myGen !== this.gen) return;
       this.reconnectDelay = 1000;
       this.handlers.onStatus('connected');
-      if (this.config.token) {
-        socket.send(JSON.stringify({ type: 'auth', token: this.config.token, room: this.config.room }));
-      }
+      const auth = this._authPayload();
+      if (auth) socket.send(JSON.stringify(auth));
     };
     socket.onmessage = (ev) => {
       if (myGen !== this.gen) return;
@@ -58,21 +50,45 @@ export class WsClient {
       this._connect();
     }, this.reconnectDelay);
   }
-  _handle(data) {
-    const t = (data.type || data.event || '').toLowerCase();
-    if (t.includes('gift')) {
-      const name = data.giftName || data.gift || data.name;
-      const count = data.count || data.repeatCount || 1;
-      const user = data.uniqueId || data.user || data.username || 'anon';
-      this.handlers.onGift({ name, count, user });
-    } else if (t.includes('chat') || t.includes('comment')) {
-      const text = data.comment || data.text || data.message || '';
-      const user = data.uniqueId || data.user || data.username || 'anon';
-      this.handlers.onChat({ text, user });
-    } else if (t.includes('like')) {
-      const user = data.uniqueId || data.user || data.username || 'anon';
-      this.handlers.onLike({ user });
+  _authPayload() {
+    if (this.platform === 'twitch') {
+      return this.config.token ? { type: 'auth', token: this.config.token, channel: this.config.room } : null;
     }
+    if (this.platform === 'youtube') {
+      return this.config.token ? { type: 'auth', token: this.config.token, videoId: this.config.room } : null;
+    }
+    return this.config.token ? { type: 'auth', token: this.config.token, room: this.config.room } : null;
+  }
+  _handle(data) {
+    const norm = this._normalize(data);
+    if (!norm) return;
+    if (norm.type === 'gift') this.handlers.onGift && this.handlers.onGift(norm.payload);
+    else if (norm.type === 'chat') this.handlers.onChat && this.handlers.onChat(norm.payload);
+    else if (norm.type === 'like') this.handlers.onLike && this.handlers.onLike(norm.payload);
+  }
+  _normalize(data) {
+    const t = (data.type || data.event || data.topic || '').toLowerCase();
+    // TikTok / Euler stream style
+    if (this.platform === 'tiktok' || this.platform === 'generic') {
+      if (t.includes('gift')) return { type: 'gift', payload: { name: data.giftName || data.gift || data.name, count: data.count || data.repeatCount || 1, user: data.uniqueId || data.user || data.username || 'anon' } };
+      if (t.includes('chat') || t.includes('comment')) return { type: 'chat', payload: { text: data.comment || data.text || data.message || '', user: data.uniqueId || data.user || data.username || 'anon' } };
+      if (t.includes('like')) return { type: 'like', payload: { user: data.uniqueId || data.user || data.username || 'anon' } };
+    }
+    // Twitch EventSub style
+    if (this.platform === 'twitch') {
+      if (t.includes('channel.cheer') || t.includes('gift')) return { type: 'gift', payload: { name: data.tier || data.gift || 'cheer', count: data.bits || data.count || 1, user: data.user_name || data.user || 'anon' } };
+      if (t.includes('channel.chat.message') || t.includes('chat')) return { type: 'chat', payload: { text: data.message || data.text || '', user: data.chatter_user_name || data.user || 'anon' } };
+    }
+    // YouTube LiveChat style
+    if (this.platform === 'youtube') {
+      if (t.includes('superchat') || t.includes('gift')) return { type: 'gift', payload: { name: 'superchat', count: data.amount || 1, user: data.author || data.user || 'anon' } };
+      if (t.includes('textmessage') || t.includes('chat')) return { type: 'chat', payload: { text: data.text || data.message || '', user: data.author || data.user || 'anon' } };
+    }
+    // fallback generic field detection
+    if (t.includes('gift')) return { type: 'gift', payload: { name: data.giftName || data.gift || data.name, count: data.count || data.repeatCount || 1, user: data.uniqueId || data.user || data.username || 'anon' } };
+    if (t.includes('chat') || t.includes('comment') || t.includes('message')) return { type: 'chat', payload: { text: data.comment || data.text || data.message || '', user: data.uniqueId || data.user || data.username || 'anon' } };
+    if (t.includes('like')) return { type: 'like', payload: { user: data.uniqueId || data.user || data.username || 'anon' } };
+    return null;
   }
   canAct(user) {
     const now = Date.now();

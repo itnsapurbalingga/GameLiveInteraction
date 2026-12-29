@@ -3,6 +3,7 @@ export const config = {
   wsUrl: params.get('ws') || 'wss://example.com/ws',
   token: params.get('token') || '',
   room: params.get('room') || '',
+  platform: params.get('platform') || 'generic',
   animals: [
     { code: 'US', flag: '🇺🇸', name: 'USA', color: '#4a90d9' },
     { code: 'JP', flag: '🇯🇵', name: 'Japan', color: '#e74c3c' },

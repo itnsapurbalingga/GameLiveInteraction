@@ -4,6 +4,7 @@ export const config = {
   wsUrl: params.get('ws') || 'wss://example.com/ws',
   token: params.get('token') || '',
   room: params.get('room') || '',
+  platform: params.get('platform') || 'generic',
   gridCols: 10,
   gridRows: 10,
   cooldownMs: 5000,
