@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 3000,
   winTarget: 100, // points
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

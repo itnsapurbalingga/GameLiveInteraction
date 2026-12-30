@@ -13,3 +13,7 @@ export const config = {
   midCoin: 5000,
   bigCoin: 20000,
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

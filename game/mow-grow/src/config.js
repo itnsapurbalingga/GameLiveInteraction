@@ -10,3 +10,7 @@ export const config = {
   winTarget: 10,
   cols: 24, rows: 32,
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

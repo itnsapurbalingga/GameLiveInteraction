@@ -9,3 +9,7 @@ export const config = {
   winTarget: 10,
   waves: 5,
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

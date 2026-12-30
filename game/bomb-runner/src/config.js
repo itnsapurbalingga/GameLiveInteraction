@@ -11,3 +11,7 @@ export const config = {
   smallTime: 2,
   bigTime: 10,
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

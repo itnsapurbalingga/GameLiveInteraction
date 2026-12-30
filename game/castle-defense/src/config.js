@@ -12,3 +12,7 @@ export const config = {
   smallDmg: 10, midDmg: 30, bigDmg: 80, trollAdd: 10,
   smallHP: 50, midHP: 20, bigHP: 80, trollHP: 50,
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

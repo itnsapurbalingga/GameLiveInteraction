@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 500,
   winTarget: -1, // open-ended, target 1000 fireworks
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

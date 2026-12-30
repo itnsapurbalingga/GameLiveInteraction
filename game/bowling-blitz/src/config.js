@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 2000,
   winTarget: 12, // perfect game: 12 strikes
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

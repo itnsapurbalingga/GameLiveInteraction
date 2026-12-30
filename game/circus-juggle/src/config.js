@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 1500,
   winTarget: 20, // 20 balls juggled without drop for 30s
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

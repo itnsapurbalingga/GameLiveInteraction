@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 2000,
   winTarget: 100, // 100 blocks broken
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

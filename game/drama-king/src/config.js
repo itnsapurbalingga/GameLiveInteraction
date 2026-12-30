@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 1000,
   winTarget: -1, // open-ended, no fixed win
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

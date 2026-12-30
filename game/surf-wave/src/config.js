@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 2000,
   winTarget: 300, // seconds surfing
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

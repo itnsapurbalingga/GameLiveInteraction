@@ -41,7 +41,11 @@ function initials(name) {
 
 export default function App() {
   const [profiles, setProfiles] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('connProfiles') || '[]'); } catch { return []; }
+    try {
+      const meta = JSON.parse(localStorage.getItem('connProfiles') || '[]');
+      const tokens = JSON.parse(sessionStorage.getItem('connTokens') || '{}');
+      return meta.map(p => ({ ...p, token: tokens[p.name] || '' }));
+    } catch { return []; }
   });
   const [active, setActive] = useState(() => localStorage.getItem('activeProfile') || '');
   const [form, setForm] = useState({ name:'', wsUrl:'', token:'', room:'', platform:'generic' });
@@ -49,7 +53,12 @@ export default function App() {
   const [category, setCategory] = useState('All');
   const [toast, setToast] = useState('');
 
-  useEffect(()=>{ localStorage.setItem('connProfiles', JSON.stringify(profiles)); }, [profiles]);
+  useEffect(() => {
+    const meta = profiles.map(({ _token, ...rest }) => rest);
+    const tokens = Object.fromEntries(profiles.map(p => [p.name, p.token]));
+    localStorage.setItem('connProfiles', JSON.stringify(meta));
+    sessionStorage.setItem('connTokens', JSON.stringify(tokens));
+  }, [profiles]);
   useEffect(()=>{ localStorage.setItem('activeProfile', active); }, [active]);
   useEffect(() => {
     if (!toast) return;

@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 2000,
   winTarget: 100000, // 100,000 points fish
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

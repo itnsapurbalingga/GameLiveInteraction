@@ -20,3 +20,7 @@ export const config = {
     Galaxy: '#6bc5ff',
   },
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

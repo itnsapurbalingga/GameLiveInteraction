@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 1500,
   winTarget: 540, // 50% of 1080 cells in packed grid (1080/2 = 540 per side)
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

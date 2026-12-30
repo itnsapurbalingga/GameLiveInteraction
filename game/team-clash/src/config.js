@@ -13,3 +13,7 @@ export const config = {
   bigDmg: 60,
   heal: 3,
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}

@@ -8,3 +8,7 @@ export const config = {
   cooldownMs: 2000,
   winTarget: 1, // first rocket to planet
 };
+
+if (location.search && typeof history !== 'undefined' && history.replaceState) {
+  history.replaceState({}, '', location.pathname);
+}
