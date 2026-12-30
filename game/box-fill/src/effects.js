@@ -10,7 +10,7 @@ export class Effects {
   }
   _audio() {
     if (!this.audioCtx) {
-      try { this.audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
+      try { this.audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; }
     }
     return this.audioCtx;
   }
@@ -41,7 +41,7 @@ export class Effects {
     this.toastTimer = setTimeout(() => this.toastEl.classList.remove('show'), 2000);
   }
   confetti() {
-    const w = this.canvas.width, h = this.canvas.height;
+    const w = this.canvas.width;
     for (let i = 0; i < 120; i++) {
       this.particles.push({
         x: Math.random() * w,

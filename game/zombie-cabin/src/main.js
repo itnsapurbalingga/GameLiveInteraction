@@ -28,19 +28,19 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'small') { for (let i = 0; i < n; i++) cabin.turret(); }
     else if (tier === 'mid') { for (let i = 0; i < n * 3; i++) cabin.turret(); }
     else { cabin.hp = Math.min(100, cabin.hp + 20); }
-    if (name.toLowerCase().includes('boss')) { cabin.spawnZombie(user); }
+    if (name?.toLowerCase().includes('boss')) { cabin.spawnZombie(user); }
     effects.pop();
     effects.toast(`${user}: ${tier}`);
   },
-  onChat({ text, user }) {
+  onChat({ text }) {
     const t = text.trim().toLowerCase();
     if (t === '!wave') { cabin.wave = Math.min(config.waves, cabin.wave + 1); cabin.spawnTimer = 0; }
   },
-  onLike({ user }) { cabin.hp = Math.min(100, cabin.hp + 1); },
+  onLike() { cabin.hp = Math.min(100, cabin.hp + 1); },
 });
 
 ws.start();

@@ -25,7 +25,7 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     if (tier === 'small') { arena.addRed(1); effects.toast(`${user}: merah +1`); }
@@ -44,9 +44,7 @@ const ws = new WsClient(config, {
 
 ws.start();
 
-let last = performance.now();
-function loop(now) {
-  const dt = now - last; last = now;
+function loop(_now) {
   arena.render(ctx);
   effects.updateParticles();
   effects.renderParticles(ctx);

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none">
+  <defs>
+    <linearGradient id="space" x1="80" y1="40" x2="1000" y2="1880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111936"/>
+      <stop offset=".48" stop-color="#14152e"/>
+      <stop offset="1" stop-color="#090d20"/>
+    </linearGradient>
+    <radialGradient id="violet" cx="0" cy="0" r="1" gradientTransform="matrix(510 490 -440 458 150 430)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7438c8" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#7438c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan" cx="0" cy="0" r="1" gradientTransform="matrix(-470 510 -510 -470 1000 1070)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1a9cba" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#1a9cba" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="54" height="54" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#b9c8ff" fill-opacity=".16"/>
+    </pattern>
+    <linearGradient id="line" x1="120" y1="300" x2="960" y2="1400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9d79ff" stop-opacity=".25"/>
+      <stop offset=".52" stop-color="#62e9ff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#ff7cc8" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#space)" d="M0 0h1080v1920H0z"/>
+  <path fill="url(#violet)" d="M0 0h1080v1920H0z"/>
+  <path fill="url(#cyan)" d="M0 0h1080v1920H0z"/>
+  <path fill="url(#dots)" d="M0 0h1080v1920H0z"/>
+  <g stroke="url(#line)" stroke-width="2">
+    <circle cx="540" cy="790" r="530"/>
+    <circle cx="540" cy="790" r="570"/>
+    <path d="M-120 530 390 20M690 190l510 510M-100 1090l500 500m280-500 510 510"/>
+  </g>
+  <g fill="#e4e9ff">
+    <circle cx="148" cy="164" r="3" opacity=".8"/>
+    <circle cx="880" cy="238" r="2" opacity=".65"/>
+    <circle cx="930" cy="540" r="3" opacity=".7"/>
+    <circle cx="116" cy="820" r="2" opacity=".55"/>
+    <circle cx="872" cy="1420" r="3" opacity=".7"/>
+    <circle cx="205" cy="1660" r="2" opacity=".65"/>
+    <circle cx="770" cy="1790" r="2" opacity=".55"/>
+  </g>
+  <g stroke="#9feaff" stroke-linecap="round" opacity=".55">
+    <path d="M920 380v16m-8-8h16M164 1260v14m-7-7h14M780 154v12m-6-6h12"/>
+  </g>
+  <path d="M36 0v1920M1044 0v1920" stroke="#a8b9ff" stroke-opacity=".08"/>
+</svg>

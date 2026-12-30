@@ -25,7 +25,7 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     if (tier === 'small') game.addChair();
@@ -42,7 +42,7 @@ const ws = new WsClient(config, {
       game.sit(user);
     }
   },
-  onLike({ user }) { if (game.phase === 'music') { /* keep music going - extend */ } },
+  onLike() { if (game.phase === 'music') { /* keep music going - extend */ } },
 });
 
 ws.start();

@@ -38,8 +38,10 @@ export class Arena {
     }
     // timer
     ctx.fillStyle = '#fff'; ctx.font = '24px sans-serif';
-    const minutes = Math.max(0, Math.ceil(this.timer / 60000));
-    ctx.fillText(`Time: ${minutes}:${this.timer % 60000 / 1000 < 10 ? '0' : ''}${this.timer % 60000 / 1000.toFixed(0)}  Red: ${this.redTeam.length}  Blue: ${this.blueTeam.length}`, w / 2, 120);
+    const timeLeft = Math.max(0, Math.ceil(this.timer / 1000));
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = String(timeLeft % 60).padStart(2, '0');
+    ctx.fillText(`Time: ${minutes}:${seconds}  Red: ${this.redTeam.length}  Blue: ${this.blueTeam.length}`, w / 2, 120);
     // win/lose
     if (this.state === 'finished') {
       ctx.fillStyle = '#fff'; ctx.font = 'bold 36px sans-serif';

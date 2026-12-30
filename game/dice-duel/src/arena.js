@@ -14,7 +14,7 @@ export class Arena {
     else { this.dice2 += d; this.score2 += d; }
     if (this.score1 >= this.target || this.score2 >= this.target) this.state = 'round-end';
   }
-  update(dt) {
+  update(_dt) {
     if (this.state === 'round-end') {
       this.round++;
       if (this.round >= this.maxRounds) {

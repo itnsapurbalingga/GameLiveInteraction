@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none">
+  <defs>
+    <radialGradient id="left-glow" cx="0%" cy="50%" r="90%">
+      <stop stop-color="#e58cff" stop-opacity=".20"/><stop offset="1" stop-color="#e58cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="right-glow" cx="100%" cy="50%" r="90%">
+      <stop stop-color="#6edfff" stop-opacity=".16"/><stop offset="1" stop-color="#6edfff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e58cff" stop-opacity=".08"/><stop offset=".5" stop-color="#6edfff" stop-opacity=".44"/><stop offset="1" stop-color="#e58cff" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#left-glow)" d="M0 0h1080v1920H0z"/>
+  <path fill="url(#right-glow)" d="M0 0h1080v1920H0z"/>
+  <g fill="none" stroke="url(#rail)" stroke-width="2">
+    <path d="M16 80v1760M1064 80v1760"/>
+    <path d="M16 80h54M16 80v54M1064 80h-54m54 0v54M16 1840h54m-54 0v-54m1048 54h-54m54 0v-54"/>
+  </g>
+  <g fill="#e58cff" fill-opacity=".32">
+    <circle cx="16" cy="260" r="3"/><circle cx="16" cy="960" r="3"/><circle cx="16" cy="1660" r="3"/>
+    <circle cx="1064" cy="430" r="3"/><circle cx="1064" cy="1310" r="3"/><circle cx="1064" cy="1740" r="3"/>
+  </g>
+  <g transform="translate(48 460)" stroke="#e58cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".52"><path d="M-5 19V-27l34-7v46M-5 19c0 8-9 13-18 11-12-2-9-14 2-17 7-2 13 0 16 4Zm34-7c0 8-9 13-18 11-12-2-9-14 2-17 7-2 13 0 16 4Z"/></g>
+  <g transform="translate(1032 1455) scale(-.78 .78)" stroke="#6edfff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".42"><path d="M-5 19V-27l34-7v46M-5 19c0 8-9 13-18 11-12-2-9-14 2-17 7-2 13 0 16 4Zm34-7c0 8-9 13-18 11-12-2-9-14 2-17 7-2 13 0 16 4Z"/></g>
+</svg>

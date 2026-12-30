@@ -25,7 +25,7 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     const team = Math.random() < 0.5 ? 'Red' : 'Blue';
@@ -39,7 +39,7 @@ const ws = new WsClient(config, {
     const t = text.trim().toLowerCase();
     if (t === '!join') effects.toast(`${user} joined`);
   },
-  onLike({ user }) { game.boost('Red', 0.5); game.boost('Blue', 0.5); },
+  onLike({ _user }) { game.boost('Red', 0.5); game.boost('Blue', 0.5); },
 });
 
 ws.start();

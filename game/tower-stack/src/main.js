@@ -28,7 +28,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     for (let i = 0; i < n; i++) {
       tower.addBlock(tier === 'small' ? 'small' : tier === 'mid' ? 'mid' : 'big');
     }
@@ -44,7 +44,7 @@ const ws = new WsClient(config, {
       effects.toast(`${user} shook!`);
     }
   },
-  onLike({ user }) {
+  onLike() {
     tower.addBlock('small');
   },
 });

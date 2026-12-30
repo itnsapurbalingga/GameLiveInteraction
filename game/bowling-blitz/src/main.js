@@ -25,7 +25,7 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     if (tier === 'small') { arena.addRoll(1); effects.toast(`${user}: 1 pin`); }
@@ -40,7 +40,7 @@ const ws = new WsClient(config, {
     else if (t === '!right') { effects.toast(`${user}: aim right`); }
     else if (t === '!power') { effects.toast(`${user}: power`); }
   },
-  onLike({ user }) { arena.addRoll(1); },
+  onLike({ _user }) { arena.addRoll(1); },
 });
 
 ws.start();

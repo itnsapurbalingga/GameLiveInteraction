@@ -51,6 +51,6 @@ export class Arena {
     // spin button area
     ctx.fillStyle = '#fff'; ctx.font = '16px sans-serif';
     ctx.fillText('Gift: spin | !spin | Like: +1 spin', w / 2, h - 80);
-    if (this.state === 'won') ctx.fillStyle = '#2ecc71', ctx.fillText('WIN!', w / 2, h - 40);
+    if (this.state === 'won') { ctx.fillStyle = '#2ecc71'; ctx.fillText('WIN!', w / 2, h - 40); }
   }
 }

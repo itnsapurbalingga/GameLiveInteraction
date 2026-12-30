@@ -7,7 +7,7 @@ export class Arena {
   }
   reset() { this.score = 0; this.frame = 1; this.rolls = []; this.pins = []; this.state = 'playing'; }
   addRoll(pins) { this.rolls.push(pins); this.score += pins; }
-  update(dt) {
+  update(_dt) {
     if (this.state !== 'playing') return;
     // simple: each gift adds a roll
     // win: perfect game 12 strikes in 1 frame set
@@ -33,7 +33,7 @@ export class Arena {
     ctx.fillStyle = '#fff'; ctx.font = '16px sans-serif';
     ctx.fillText(`Rolls: ${this.rolls.length}/21`, w / 2, 160);
     // win
-    if (this.state === 'won') ctx.fillStyle = '#2ecc71', ctx.fillText('PERFECT GAME! 12 STRIKES', w / 2, h - 80);
+    if (this.state === 'won') { ctx.fillStyle = '#2ecc71'; ctx.fillText('PERFECT GAME! 12 STRIKES', w / 2, h - 80); }
     ctx.fillStyle = '#fff'; ctx.font = '16px sans-serif';
     ctx.fillText('Gift: strike | !left/!right: aim | !power: strength', w / 2, h - 40);
   }

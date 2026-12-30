@@ -27,7 +27,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'small') { const i = Math.floor(Math.random() * 4); arena.addGrowth(i, n); effects.toast(`${user}: +${n} growth ${i+1}`); }
     else if (tier === 'mid') { for (let i = 0; i < 4; i++) arena.addGrowth(i, 1); effects.toast(`${user}: +growth all`); }
     else if (tier === 'big') { const i = Math.floor(Math.random() * 4); arena.addTroll(i); effects.toast(`${user}: troll lawan slow!`); }
@@ -40,7 +40,7 @@ const ws = new WsClient(config, {
     else if (t === '!3') { if (!ws.canAct(user)) return; arena.snakes[2].dx = 0; arena.snakes[2].dy = 1; effects.toast(`${user}: snake 3 down`); }
     else if (t === '!4') { if (!ws.canAct(user)) return; arena.snakes[3].dx = 0; arena.snakes[3].dy = -1; effects.toast(`${user}: snake 4 up`); }
   },
-  onLike({ user }) { const i = Math.floor(Math.random() * 4); arena.addGrowth(i, 1); },
+  onLike() { const i = Math.floor(Math.random() * 4); arena.addGrowth(i, 1); },
 });
 
 ws.start();

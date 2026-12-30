@@ -46,7 +46,7 @@ export class Arena {
     // choices
     ctx.fillText('!attack  !hug  !run', w / 2, h - 80);
     if (this.state === 'result') {
-      ctx.fillStyle = '#2ecc71', ctx.fillText(`Winner: ${this.choice}!`, w / 2, h - 40);
+      ctx.fillStyle = '#2ecc71'; ctx.fillText(`Winner: ${this.choice}!`, w / 2, h - 40);
     }
   }
 }

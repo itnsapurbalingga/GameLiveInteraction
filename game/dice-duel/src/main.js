@@ -24,7 +24,7 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     if (tier === 'small') { arena.rollDice('1'); effects.toast(`${user}: P1 rolls`); }
@@ -41,7 +41,7 @@ const ws = new WsClient(config, {
       effects.toast(`${user}: roll!`);
     }
   },
-  onLike({ user }) { arena.score1 += 1; },
+  onLike({ _user }) { arena.score1 += 1; },
 });
 
 ws.start();

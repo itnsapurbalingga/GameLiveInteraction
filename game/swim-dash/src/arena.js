@@ -12,7 +12,7 @@ export class Arena {
   }
   reset() { for (const s of this.swimmers) { s.x = 0; s.speed = 0; } this.state = 'running'; }
   addKetukan(teamIdx, n) { const s = this.swimmers[teamIdx]; if (s) { s.speed = Math.min(s.speed + n * 2, 8); } }
-  update(dt) {
+  update(_dt) {
     if (this.state !== 'running') return;
     for (const s of this.swimmers) {
       s.speed *= 0.98;

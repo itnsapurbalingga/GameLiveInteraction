@@ -27,7 +27,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'small') {
       // sprint a random animal
       const a = race.animals[Math.floor(Math.random() * race.animals.length)];
@@ -59,7 +59,7 @@ const ws = new WsClient(config, {
       effects.pop();
     }
   },
-  onLike({ user }) {
+  onLike({ _user }) {
     const a = race.animals[Math.floor(Math.random() * race.animals.length)];
     race.sprint(a.code, 0.5);
   },
@@ -86,7 +86,7 @@ if (muteBtn) muteBtn.addEventListener('click', () => { effects.setMute(!effects.
 let last = performance.now();
 function loop(now) {
   const dt = now - last; last = now;
-  race.update();
+  race.update(dt);
   race.render(ctx);
   effects.updateParticles();
   effects.renderParticles(ctx);

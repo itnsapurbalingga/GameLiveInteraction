@@ -7,6 +7,8 @@ const canvas = document.getElementById('game');
 canvas.width = 1080;
 canvas.height = 1920;
 const ctx = canvas.getContext('2d');
+const background = new Image();
+background.src = new URL('../assets/box-fill-nebula.svg', import.meta.url).href;
 
 const grid = new Grid(config.gridCols, config.gridRows);
 const effects = new Effects(canvas);
@@ -31,13 +33,14 @@ function updateUI() {
   if (winsEl) winsEl.textContent = `Wins: ${wins} / ${winTarget}`;
 }
 
+let lastPop = 0;
+let toastPending = 0;
+
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  let lastPop = 0;
-  let toastPending = 0;
-  onGift({ name, count, user }) {
+  onGift({ name, count: _count, user }) {
     if (!ws.canAct(user)) return;
-    const units = (config.giftMap[name] || 1) * Math.max(1, count || 1);
+    const units = (config.giftMap[name] || 1) * Math.min(100, Math.max(1, Math.floor(Number(_count)) || 1));
     const color = config.colors[name] || '#ffffff';
     const filled = grid.fillRandom(units, user, color);
     if (filled > 0) {
@@ -58,7 +61,7 @@ const ws = new WsClient(config, {
       if (removed > 0) { effects.boom(); effects.toast(`${user} bombed ${removed}`); }
     }
   },
-  onLike({ user }) { /* optional +1 */ },
+  onLike({ _user }) { /* optional +1 */ },
 });
 
 ws.start();
@@ -93,20 +96,49 @@ if (legendEl) {
     + '<div>!bomb: hapus 2 sel</div>';
 }
 
-let last = performance.now();
-function loop(now) {
-  const dt = now - last;
-  last = now;
+function loop(_now) {
   ctx.fillStyle = '#0f0f1e';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (background.complete && background.naturalWidth) {
+    ctx.drawImage(background, 0, 0, canvas.width, canvas.height);
+  }
 
   // title
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 48px sans-serif';
+  ctx.save();
   ctx.textAlign = 'center';
-  ctx.fillText('BOX FILL', canvas.width / 2, 80);
-  ctx.font = '24px sans-serif';
-  ctx.fillText(`${grid.filledCount} / ${grid.total}`, canvas.width / 2, 120);
+  ctx.shadowColor = '#a56bff';
+  ctx.shadowBlur = 26;
+  ctx.fillStyle = '#fff';
+  ctx.font = '900 58px sans-serif';
+  ctx.fillText('BOX FILL', canvas.width / 2, 78);
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#b9c8ee';
+  ctx.font = '20px sans-serif';
+  ctx.fillText('KIRIM GIFT UNTUK MENGISI GRID', canvas.width / 2, 116);
+
+  const progress = grid.filledCount / grid.total;
+  const barX = offsetX + 80;
+  const barY = 145;
+  const barWidth = gridPx - 160;
+  ctx.fillStyle = 'rgba(8, 12, 30, .8)';
+  ctx.fillRect(barX, barY, barWidth, 14);
+  if (progress > 0) {
+    const barGradient = ctx.createLinearGradient(barX, barY, barX + barWidth, barY);
+    barGradient.addColorStop(0, '#8a5cff');
+    barGradient.addColorStop(1, '#54e7f5');
+    ctx.fillStyle = barGradient;
+    ctx.fillRect(barX, barY, barWidth * progress, 14);
+  }
+  ctx.fillStyle = '#e9edff';
+  ctx.font = 'bold 21px sans-serif';
+  ctx.fillText(`${grid.filledCount} / ${grid.total} SEL`, canvas.width / 2, 187);
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = 'rgba(165, 190, 255, .2)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(offsetX - 8, offsetY - 8, gridPx + 16, gridPx + 16);
+  ctx.restore();
 
   grid.render(ctx, cellSize, offsetX, offsetY);
   effects.updateParticles();

@@ -28,7 +28,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'small') { arena.addPoints(1000 * n); effects.toast(`${user}: +1k pts`); }
     else if (tier === 'mid') { arena.addPoints(5000 * n); effects.toast(`${user}: +5k pts`); }
     else if (tier === 'big') { arena.addBigFish(); effects.toast(`${user}: WHALE! +20k`); }

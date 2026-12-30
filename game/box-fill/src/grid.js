@@ -53,13 +53,42 @@ export class Grid {
         const c = this.cells[i];
         const px = offsetX + x * cellSize;
         const py = offsetY + y * cellSize;
-        ctx.fillStyle = c ? c.color : '#1a1a2e';
-        ctx.fillRect(px + 2, py + 2, cellSize - 4, cellSize - 4);
+        const inset = 3;
+        const size = cellSize - inset * 2;
         if (c) {
-          ctx.fillStyle = 'rgba(255,255,255,0.6)';
-          ctx.font = `${Math.floor(cellSize * 0.25)}px sans-serif`;
+          const gradient = ctx.createLinearGradient(px, py, px + cellSize, py + cellSize);
+          gradient.addColorStop(0, c.color);
+          gradient.addColorStop(1, '#17172c');
+          ctx.fillStyle = gradient;
+        } else {
+          ctx.fillStyle = 'rgba(14, 19, 43, .78)';
+        }
+        ctx.fillRect(px + inset, py + inset, size, size);
+        ctx.strokeStyle = c ? 'rgba(255, 255, 255, .34)' : 'rgba(172, 193, 255, .12)';
+        ctx.lineWidth = c ? 2 : 1;
+        ctx.strokeRect(px + inset + .5, py + inset + .5, size - 1, size - 1);
+        if (c) {
+          ctx.fillStyle = 'rgba(255,255,255,.2)';
+          ctx.fillRect(px + inset + 2, py + inset + 2, size - 4, Math.max(4, size * .1));
+          ctx.save();
+          ctx.shadowColor = 'rgba(0, 0, 0, .65)';
+          ctx.shadowBlur = 5;
+          ctx.fillStyle = '#fff';
+          ctx.font = `bold ${Math.floor(cellSize * 0.2)}px sans-serif`;
           ctx.textAlign = 'center';
-          ctx.fillText(c.gifter.slice(0, 6), px + cellSize / 2, py + cellSize / 2 + 4);
+          ctx.textBaseline = 'middle';
+          ctx.fillText(c.gifter.slice(0, 7), px + cellSize / 2, py + cellSize / 2);
+          ctx.restore();
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 255, 255, .9)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(px + cellSize - 22, py + 18);
+          ctx.lineTo(px + cellSize - 18, py + 9);
+          ctx.lineTo(px + cellSize - 14, py + 18);
+          ctx.stroke();
+          ctx.restore();
         }
       }
     }

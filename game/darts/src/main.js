@@ -25,7 +25,7 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     if (tier === 'small') { effects.pop(); effects.toast(`${user}: aim}`); }
@@ -43,9 +43,7 @@ const ws = new WsClient(config, {
 
 ws.start();
 
-let last = performance.now();
-function loop(now) {
-  const dt = now - last; last = now;
+function loop(_now) {
   d.render(ctx);
   effects.updateParticles();
   effects.renderParticles(ctx);

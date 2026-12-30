@@ -25,16 +25,16 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     if (tier === 'small') { v.cool(5); effects.pop(); effects.toast(`${user}: cool 5%`); }
     else if (tier === 'mid') { v.cool(15); effects.toast(`${user}: cool 15%`); }
     else { v.cool(30); effects.toast(`${user}: cool 30%`); }
   },
-  onChat({ text, user }) {
+  onChat({ text }) {
     const t = text.trim().toLowerCase();
-    if (t === '!cool') { v.cool(2); },
+    if (t === '!cool') { v.cool(2); }
   },
   onLike({ user }) { effects.toast(`${user}: +1%`); },
 });

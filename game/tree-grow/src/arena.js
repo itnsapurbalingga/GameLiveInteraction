@@ -68,8 +68,8 @@ export class Arena {
       ctx.fill();
     }
     // win/lose
-    if (this.state === 'won') ctx.fillStyle = '#2ecc71', ctx.fillText('GIANT TREE!', w / 2, h - 80);
-    if (this.state === 'lost') ctx.fillStyle = '#e74c3c', ctx.fillText('STUMP!', w / 2, h - 80);
+    if (this.state === 'won') { ctx.fillStyle = '#2ecc71'; ctx.fillText('GIANT TREE!', w / 2, h - 80); }
+    if (this.state === 'lost') { ctx.fillStyle = '#e74c3c'; ctx.fillText('STUMP!', w / 2, h - 80); }
     ctx.fillStyle = '#fff'; ctx.font = '16px sans-serif';
     ctx.fillText('Gift: +growth | !water: +10% | !troll: -1 tier | Like: +growth', w / 2, h - 40);
   }

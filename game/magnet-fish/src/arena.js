@@ -10,7 +10,7 @@ export class Arena {
   reset() { this.score = 0; this.fishCaught = 0; this.fish = []; this.bubbles = []; this.state = 'playing'; }
   addPoints(n) { this.score = Math.min(this.config.winTarget, this.score + n); this.fishCaught++; }
   addBigFish() { this.score = Math.min(this.config.winTarget, this.score + 20000); this.fishCaught++; }
-  update(dt) {
+  update(_dt) {
     if (this.state !== 'playing') return;
     // spawn fish
     if (Math.random() < 0.02) {
@@ -51,7 +51,7 @@ export class Arena {
     ctx.fillStyle = '#aaf';
     for (const b of this.bubbles) { ctx.fillRect(b.x - 3, b.y - 3, 6, 6); }
     // win/lose
-    if (this.state === 'won') ctx.fillStyle = '#2ecc71', ctx.fillText('100,000 POINTS!', w / 2, h - 80);
+    if (this.state === 'won') { ctx.fillStyle = '#2ecc71'; ctx.fillText('100,000 POINTS!', w / 2, h - 80); }
     ctx.fillStyle = '#fff'; ctx.font = '16px sans-serif';
     ctx.fillText('Gift: cast | !cast | Like: +1 fish', w / 2, h - 40);
   }

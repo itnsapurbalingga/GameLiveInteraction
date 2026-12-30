@@ -28,7 +28,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'small') aq.addFish(n, false);
     else if (tier === 'mid') aq.addFish(n, false);
     else aq.addFish(1, true);
@@ -39,7 +39,7 @@ const ws = new WsClient(config, {
     const t = text.trim().toLowerCase();
     if (t === '!feed') { if (!ws.canAct(user)) return; aq.addFish(1, false); }
   },
-  onLike({ user }) { aq.addFish(1, false); },
+  onLike({ _user }) { aq.addFish(1, false); },
 });
 
 ws.start();

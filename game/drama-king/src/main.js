@@ -10,7 +10,6 @@ const arena = new Arena(config, canvas);
 const effects = new Effects(canvas);
 
 let wins = parseInt(localStorage.getItem('dramaking_wins') || '0', 10);
-let handled = false;
 let statusText = 'disconnected';
 
 const statusEl = document.getElementById('status');
@@ -24,7 +23,7 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     if (tier === 'small') { arena.vote('attack'); effects.toast(`${user}: vote attack`); }

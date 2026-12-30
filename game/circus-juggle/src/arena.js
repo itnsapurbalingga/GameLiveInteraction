@@ -40,8 +40,8 @@ export class Arena {
       ctx.fill();
     }
     // win/lose
-    if (this.dropped >= this.config.winTarget) ctx.fillStyle = '#e74c3c', ctx.fillText('DROPPED!', w / 2, h - 80);
-    if (this.state === 'won') ctx.fillStyle = '#2ecc71', ctx.fillText('WIN: 20 balls 30s!', w / 2, h - 80);
+    if (this.dropped >= this.config.winTarget) { ctx.fillStyle = '#e74c3c'; ctx.fillText('DROPPED!', w / 2, h - 80); }
+    if (this.state === 'won') { ctx.fillStyle = '#2ecc71'; ctx.fillText('WIN: 20 balls 30s!', w / 2, h - 80); }
     ctx.fillStyle = '#fff'; ctx.font = '18px sans-serif';
     ctx.fillText('Gift: +balls | !troll: +10 drop | Like: +1 ball', w / 2, h - 40);
   }

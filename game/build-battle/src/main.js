@@ -24,7 +24,7 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     if (tier === 'small') { arena.addBlock('red', 'small'); effects.toast(`${user}: red block`); }
@@ -38,7 +38,7 @@ const ws = new WsClient(config, {
     if (t === '!red block') { if (!ws.canAct(user)) return; arena.addBlock('red', 'small'); }
     else if (t === '!blue block') { if (!ws.canAct(user)) return; arena.addBlock('blue', 'mid'); }
   },
-  onLike({ user }) { arena.addBlock('red', 'small'); arena.addBlock('blue', 'small'); },
+  onLike() { arena.addBlock('red', 'small'); arena.addBlock('blue', 'small'); },
 });
 
 ws.start();

@@ -28,7 +28,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'small') { arena.addStrike(-n); effects.toast(`${user}: +${n} strike`); }
     else if (tier === 'mid') { arena.addStrike(-n * 3); effects.toast(`${user}: +${n*3} strike`); }
     else if (tier === 'big') { arena.addBroken(n); effects.toast(`${user}: +${n} ice broke`); }
@@ -48,9 +48,7 @@ const ws = new WsClient(config, {
 
 ws.start();
 
-let last = performance.now();
-function loop(now) {
-  const dt = now - last; last = now;
+function loop(_now) {
   arena.render(ctx);
   effects.updateParticles();
   effects.renderParticles(ctx);

@@ -6,9 +6,10 @@ export class Aquarium {
   }
   reset() { this.fish = []; this.state = 'playing'; }
   addFish(n, big) {
+    n = Math.min(100, Math.max(1, Math.floor(Number(n)) || 1));
     for (let i = 0; i < n; i++) this.fish.push({ x: Math.random() * this.canvas.width, y: 200 + Math.random() * (this.canvas.height - 400), big: !!big, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2 });
   }
-  update(dt) {
+  update(_dt) {
     for (const f of this.fish) { f.x += f.vx; f.y += f.vy; if (f.x < 0 || f.x > this.canvas.width) f.vx *= -1; if (f.y < 200 || f.y > this.canvas.height - 200) f.vy *= -1; }
     // big eats small
     const bigs = this.fish.filter(f => f.big);

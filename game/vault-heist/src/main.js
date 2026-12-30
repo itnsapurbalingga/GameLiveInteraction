@@ -28,7 +28,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     const amt = tier === 'small' ? config.smallCoin : tier === 'mid' ? config.midCoin : config.bigCoin;
     vault.addCoins(amt * n);
     effects.pop();
@@ -43,7 +43,7 @@ const ws = new WsClient(config, {
       effects.toast(`${user}: cops faster!`);
     }
   },
-  onLike({ user }) { vault.addTime(2); },
+  onLike() { vault.addTime(2); },
 });
 
 ws.start();

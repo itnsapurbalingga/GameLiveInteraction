@@ -47,7 +47,7 @@ export class Arena {
     ctx.fillStyle = '#fff'; ctx.font = '24px sans-serif';
     ctx.fillText(`Total: ${this.totalLaunched}`, w / 2, 120);
     // win
-    if (this.state === 'won') ctx.fillStyle = '#ffd700', ctx.fillText('1000 FIREWORKS!', w / 2, h - 80);
+    if (this.state === 'won') { ctx.fillStyle = '#ffd700'; ctx.fillText('1000 FIREWORKS!', w / 2, h - 80); }
     ctx.fillStyle = '#fff'; ctx.font = '16px sans-serif';
     ctx.fillText('Gift: fire | !fire | Like: +1', w / 2, h - 80);
   }

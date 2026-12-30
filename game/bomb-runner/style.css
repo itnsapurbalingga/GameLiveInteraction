@@ -1,3 +1,4 @@
+:root { --game-accent: #ff705e; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: #0f0f1e; font-family: sans-serif; color: #fff; }
 body { display: flex; align-items: center; justify-content: center; }
@@ -7,3 +8,53 @@ canvas { max-height: 100vh; max-width: 100vw; aspect-ratio: 1080/1920; }
 #toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 8px; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 #toast.show { opacity: 1; }
 button { margin-top: 8px; padding: 6px 12px; cursor: pointer; }
+
+/* Themed stream overlay */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, 56.25vh);
+  height: min(100vh, 177.7778vw);
+  transform: translate(-50%, -50%);
+  background: url("./assets/scene-overlay.svg") center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: .9;
+  pointer-events: none;
+}
+#hud {
+  z-index: 2;
+  top: clamp(12px, 2.5vw, 26px);
+  right: clamp(12px, 2.5vw, 26px);
+  min-width: 172px;
+  padding: 12px 15px;
+  border: 1px solid color-mix(in srgb, var(--game-accent) 35%, transparent);
+  border-radius: 14px;
+  background: rgba(10, 15, 34, .82);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, .34), 0 0 24px color-mix(in srgb, var(--game-accent) 12%, transparent);
+  backdrop-filter: blur(14px);
+  font-size: 13px;
+}
+#hud div { margin: 5px 0; }
+#status { color: var(--game-accent); text-transform: uppercase; letter-spacing: .09em; font-size: 11px; }
+#wins { font-weight: 750; }
+#toast {
+  z-index: 3;
+  border: 1px solid color-mix(in srgb, var(--game-accent) 42%, transparent);
+  border-radius: 14px;
+  background: rgba(10, 15, 34, .92);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .38), 0 0 28px color-mix(in srgb, var(--game-accent) 18%, transparent);
+  backdrop-filter: blur(12px);
+}
+button {
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--game-accent) 42%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--game-accent) 15%, transparent);
+  color: #fff;
+  font: inherit;
+  transition: background .18s ease, transform .18s ease;
+}
+button:hover { background: color-mix(in srgb, var(--game-accent) 30%, transparent); transform: translateY(-1px); }

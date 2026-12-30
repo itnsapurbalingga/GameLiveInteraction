@@ -14,7 +14,7 @@ export class Arena {
   }
   reset() {
     for (const s of this.snakes) {
-      s.segments = [{ x: 50 + (Math.random() - 0.5) * 20, 100 + (Math.random() - 0.5) * 20 }];
+      s.segments = [{ x: 50 + (Math.random() - 0.5) * 20, y: 100 + (Math.random() - 0.5) * 20 }];
       s.dx = 1; s.dy = 0; s.speed = 2;
     }
     this.food = null;
@@ -83,7 +83,7 @@ export class Arena {
     // win: longest snake
     if (this.state === 'finished') {
       const longest = this.snakes.reduce((a, b) => a.segments.length > b.segments.length ? a : b);
-      ctx.fillStyle = '#2ecc71', ctx.fillText(`GAME OVER! Longest: ${longest.id} (${longest.segments.length})`, w / 2, h / 2);
+      ctx.fillStyle = '#2ecc71'; ctx.fillText(`GAME OVER! Longest: ${longest.id} (${longest.segments.length})`, w / 2, h / 2);
     }
     ctx.fillStyle = '#fff'; ctx.font = '16px sans-serif';
     ctx.fillText('Gift: +growth | !1 !2 !3 !4: control | !troll: slow lawan', w / 2, h - 60);

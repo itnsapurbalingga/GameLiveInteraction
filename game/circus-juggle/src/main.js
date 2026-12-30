@@ -25,10 +25,9 @@ function updateUI() {
 
 const ws = new WsClient(config, {
   onStatus(s) { statusText = s; updateUI(); },
-  onGift({ name, count, user }) {
+  onGift({ name, _count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
     if (tier === 'small') { arena.addBalls(1); effects.toast(`${user}: +1 ball`); }
     else if (tier === 'mid') { arena.addBalls(3); effects.toast(`${user}: +3 balls`); }
     else if (tier === 'big') { arena.addBalls(5); effects.toast(`${user}: +5 balls`); }

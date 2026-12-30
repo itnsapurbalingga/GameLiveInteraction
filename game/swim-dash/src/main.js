@@ -28,7 +28,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'small') {
       // pick random swimmer
       const i = Math.floor(Math.random() * 4);
@@ -58,7 +58,7 @@ const ws = new WsClient(config, {
       effects.toast(`${user}: ketukan ${t}`);
     }
   },
-  onLike({ user }) {
+  onLike() {
     const i = Math.floor(Math.random() * 4);
     arena.addKetukan(i, 1);
   },

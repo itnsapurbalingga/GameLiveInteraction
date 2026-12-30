@@ -11,7 +11,7 @@ export class KartRace {
   reset() { for (const k of this.karts) { k.x = 0; k.speed = 0; } this.state = 'racing'; }
   boost(team, amt) { const k = this.karts.find(x => x.name === team); if (k) k.speed = Math.min(k.speed + amt, 8); }
   item(team, type) { const k = this.karts.find(x => x.name === team); if (!k) return; if (type === 'banana') { const e = this.karts.find(x => x.name !== team); if (e) e.speed = Math.max(0, e.speed - 3); } }
-  update(dt) {
+  update(_dt) {
     if (this.state !== 'racing') return;
     for (const k of this.karts) { k.speed *= 0.99; if (k.speed < 0.5) k.speed = 0.5; k.x += k.speed; if (k.x >= this.canvas.width - 120) { k.x = this.canvas.width - 120; this.state = 'won'; this.winner = k.name; } }
   }

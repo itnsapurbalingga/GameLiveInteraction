@@ -38,7 +38,7 @@ export class Arena {
     ctx.fillStyle = '#fff'; ctx.font = '16px sans-serif';
     ctx.fillText('!wave → ombak naik', w / 2, h - 80);
     // win/lose
-    if (this.balance <= 0) ctx.fillStyle = '#e74c3c', ctx.fillText('FELL OFF!', w / 2, h - 40);
-    if (this.state === 'won') ctx.fillStyle = '#2ecc71', ctx.fillText('SURFED 5 WAVES!', w / 2, h - 40);
+    if (this.balance <= 0) { ctx.fillStyle = '#e74c3c'; ctx.fillText('FELL OFF!', w / 2, h - 40); }
+    if (this.state === 'won') { ctx.fillStyle = '#2ecc71'; ctx.fillText('SURFED 5 WAVES!', w / 2, h - 40); }
   }
 }

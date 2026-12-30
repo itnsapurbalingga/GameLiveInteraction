@@ -33,7 +33,7 @@ const ws = new WsClient(config, {
     else if (arena.members.blue.has(user)) team = 'blue';
     if (!team) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     const dmg = tier === 'small' ? config.smallDmg : tier === 'mid' ? config.midDmg : config.bigDmg;
     arena.attack(team, dmg * n);
     effects.pop();
@@ -44,7 +44,7 @@ const ws = new WsClient(config, {
     if (t === '!red') { arena.join(user, 'red'); effects.toast(`${user} joined RED`); }
     else if (t === '!blue') { arena.join(user, 'blue'); effects.toast(`${user} joined BLUE`); }
   },
-  onLike({ user }) {
+  onLike() {
     // heal a random team? heal both slightly
     arena.heal('red', config.heal);
     arena.heal('blue', config.heal);
@@ -53,9 +53,7 @@ const ws = new WsClient(config, {
 
 ws.start();
 
-let last = performance.now();
-function loop(now) {
-  const dt = now - last; last = now;
+function loop(_now) {
   arena.render(ctx);
   effects.updateParticles();
   effects.renderParticles(ctx);

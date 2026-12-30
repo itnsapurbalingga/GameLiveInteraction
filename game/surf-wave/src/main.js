@@ -28,7 +28,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'small') { arena.addBalance(10 * n); effects.toast(`${user}: +10 balance`); }
     else if (tier === 'mid') { arena.addBalance(30 * n); effects.toast(`${user}: +30 balance`); }
     else if (tier === 'big') { arena.addBalance(50 * n); effects.toast(`${user}: +50 balance`); }

@@ -28,9 +28,9 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
-    if (tier === 'small') { runner.addTime(config.smallTime * Math.max(1, count)); effects.toast(`${user} +${config.smallTime}s`); }
-    else if (tier === 'mid') { runner.addTime(5 * Math.max(1, count)); effects.toast(`${user} +5s`); }
-    else { runner.addTime(config.bigTime * Math.max(1, count)); effects.toast(`${user} +${config.bigTime}s`); }
+    if (tier === 'small') { runner.addTime(config.smallTime * Math.min(100, Math.max(1, Math.floor(Number(count)) || 1))); effects.toast(`${user} +${config.smallTime}s`); }
+    else if (tier === 'mid') { runner.addTime(5 * Math.min(100, Math.max(1, Math.floor(Number(count)) || 1))); effects.toast(`${user} +5s`); }
+    else { runner.addTime(config.bigTime * Math.min(100, Math.max(1, Math.floor(Number(count)) || 1))); effects.toast(`${user} +${config.bigTime}s`); }
     effects.pop();
   },
   onChat({ text, user }) {
@@ -41,7 +41,7 @@ const ws = new WsClient(config, {
       effects.toast(`${user} hint!`);
     }
   },
-  onLike({ user }) { runner.boost(); },
+  onLike({ _user }) { runner.boost(); },
 });
 
 ws.start();

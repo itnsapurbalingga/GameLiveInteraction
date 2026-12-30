@@ -29,7 +29,7 @@ const ws = new WsClient(config, {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'small';
     const team = name.startsWith('R') || name === 'Rose' ? 'red' : 'blue';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'small') { arena.addFuel(team, 5 * n); effects.toast(`${user} (${team}): +5 fuel`); }
     else if (tier === 'mid') { arena.addFuel(team, 20 * n); effects.toast(`${user} (${team}): +20 fuel`); }
     else if (tier === 'big') { arena.addFuel(team, 50 * n); effects.toast(`${user} (${team}): +50 fuel`); }
@@ -41,7 +41,7 @@ const ws = new WsClient(config, {
     if (t === '!red') { arena.addFuel('red', 10); effects.toast(`${user}: +10 red fuel`); }
     else if (t === '!blue') { arena.addFuel('blue', 10); effects.toast(`${user}: +10 blue fuel`); }
   },
-  onLike({ user }) { arena.addFuel('red', 5); arena.addFuel('blue', 5); },
+  onLike() { arena.addFuel('red', 5); arena.addFuel('blue', 5); },
 });
 
 ws.start();

@@ -28,7 +28,7 @@ const ws = new WsClient(config, {
   onGift({ name, count, user }) {
     if (!ws.canAct(user)) return;
     const tier = config.giftMap[name] || 'trimmer';
-    const n = Math.max(1, count || 1);
+    const n = Math.min(100, Math.max(1, Math.floor(Number(count)) || 1));
     if (tier === 'trimmer') { field.mow(n, 1); effects.toast(`${user}: trimmer`); }
     else if (tier === 'mower') { field.mow(n, 2); effects.toast(`${user}: mower`); }
     else if (tier === 'tractor') { field.mow(n, 4); effects.toast(`${user}: tractor`); }
@@ -46,14 +46,12 @@ const ws = new WsClient(config, {
       field.mow(1, 1);
     }
   },
-  onLike({ user }) { field.mow(1, 0); },
+  onLike({ _user }) { field.mow(1, 0); },
 });
 
 ws.start();
 
-let last = performance.now();
-function loop(now) {
-  const dt = now - last; last = now;
+function loop(_now) {
   field.update();
   field.render(ctx);
   effects.updateParticles();
